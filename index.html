@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💗</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #ffb6c1, #ffe4e1);
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255,255,255,0.85);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 350px;
+}
+
+h1 {
+    color: #ff4d6d;
+    margin-bottom: 20px;
+}
+
+.buttons {
+    margin-top: 20px;
+    position: relative;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yes {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+#no {
+    background-color: #aaa;
+    color: white;
+    position: absolute;
+}
+
+.note {
+    margin-top: 60px;
+    font-size: 14px;
+    color: #444;
+}
+
+/* Falling pink hearts */
+.heart {
+    position: absolute;
+    top: -10px;
+    color: #ff4d6d;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainContainer">
+    <h1>Arnav... Will you be my valentine?? 😭💗</h1>
+
+    <div class="buttons">
+        <button id="yes" onclick="yesClicked()">YES 💛</button>
+        <button id="no">NO 😼</button>
+    </div>
+
+    <div class="note">
+        ("No" is a little shy so, you can't touch it 😼)
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const container = document.getElementById("mainContainer");
+
+/* NO button moves randomly */
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo() {
+    const x = Math.random() * (container.offsetWidth - noBtn.offsetWidth);
+    const y = Math.random() * (container.offsetHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+/* YES click opens huge cute paragraph with hearts */
+function yesClicked() {
+    document.body.innerHTML = `
+    <div style="
+        min-height:100vh;
+        padding:30px;
+        background:linear-gradient(to bottom,#ffb6c1,#ffe4e1);
+        font-family:Arial,sans-serif;
+        color:#fff;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        text-align:center;
+        position:relative;
+        overflow:hidden;
+    ">
+        <div style="
+            max-width:700px;
+            background:rgba(255,255,255,0.15);
+            padding:25px;
+            border-radius:20px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.3);
+        ">
+            <h1 style="margin-bottom:20px;">YESSSS!! You agreeddd!! 😭💛💖</h1>
+            <p style="font-size:18px; line-height:1.8; color:white;">
+            I’ve been waiting for this moment in my heart for so long 🥹💛💖.
+            Your smile, your laughter, the way you just exist… it lights up
+            everything around me. I never thought someone could make me
+            feel this special, but here you are, making my world brighter
+            every single day 😍💖.  
+            <br><br>
+            Thank you for being you — perfect, amazing, silly, cute, and
+            everything in between 💛💖. This YES means more than just words
+            can ever express… it’s a little promise, a little happiness,
+            and a huge part of my heart now belongs to you 😭💖💛.
+            </p>
+        </div>
+    </div>
+    `;
+
+    /* Falling pink hearts after YES click */
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }
+
+    setInterval(createHeart, 300);
+}
+
+/* Initial falling hearts for first screen */
+function initHearts() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(initHearts, 400);
+
+</script>
+</body>
+  </html>
